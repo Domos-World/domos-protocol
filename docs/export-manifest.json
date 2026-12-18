@@ -1,0 +1,26 @@
+[
+  {
+    "original": "src/features/agents/templates.ts",
+    "export": "src/employees.ts",
+    "checkpoint": "ade7a22d7699ece6060b2816c031d7151716b329",
+    "mode": "verbatim",
+    "changes": "None",
+    "sha256": "eff81ab15c6b6d748035f5aced959833f28b03056632f168b1e5ccadb8be298f"
+  },
+  {
+    "original": "src/lib/task-errors.ts",
+    "export": "src/task-errors.ts",
+    "checkpoint": "ade7a22d7699ece6060b2816c031d7151716b329",
+    "mode": "verbatim",
+    "changes": "None",
+    "sha256": "9b7efd247d58f9f79f63338a32231ef3923619008c79a40c97df7f2fab02bb17"
+  },
+  {
+    "original": "src/lib/contracts.ts",
+    "export": "src/task-state.ts",
+    "checkpoint": "ade7a22d7699ece6060b2816c031d7151716b329",
+    "mode": "excerpt",
+    "changes": "Zod enum/schema replaced by equivalent literal-union type; unrelated contracts omitted.",
+    "sha256": "1735a3b9e94f65907e96bb141940813e667bb407be794238cede549b23563fb4"
+  }
+]

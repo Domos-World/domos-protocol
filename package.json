@@ -1,0 +1,18 @@
+{
+  "name": "domos-public-technical",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "example": "npm run build && node examples/task-lifecycle.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

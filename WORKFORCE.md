@@ -1,0 +1,20 @@
+# Meet your workforce
+
+![Six original DOMOS robot employee concepts](assets/workforce-lineup.png)
+
+Concept illustration, not a product screenshot. Six employee profiles are available in Public Preview. Live AI task execution and mock execution remain disabled.
+
+| Implementation role | Editorial identity | Intended responsibility |
+|---|---|---|
+| Chief of Staff | The Strategist | Planning, prioritization and recommendations |
+| Developer | The Builder | Code generation, explanations and architecture suggestions |
+| Researcher | The Explorer | Synthesis of supplied information and research plans |
+| Marketing Specialist | The Growth Architect | Campaign plans, positioning and marketing copy |
+| Data Analyst | The Intelligence | Interpretation of supplied data and analytical summaries |
+| Content Writer | The Storyteller | Documentation, articles and written deliverables |
+
+“Marketing” and “Analyst” are short public labels for Marketing Specialist and Data Analyst. The exact implementation slugs and instructions are in [employees.ts](src/employees.ts). These templates are used in account provisioning; they are not evidence of completed autonomous work.
+
+Tasks reference a company-owned agent. Admission checks ownership and role; versioned server prompts and provider controls govern execution when authorized. Existing template limitations exclude browsing, code execution, external-service contact and delegation. The public templates do not expose the entire private worker or server prompt system.
+
+Future collaboration aims to introduce bounded delegation and aggregation. Decorative meetings and social animations are visual behavior; the backend does not currently produce real collaboration events.

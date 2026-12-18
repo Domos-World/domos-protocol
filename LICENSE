@@ -1,0 +1,40 @@
+DOMOS PUBLIC TECHNICAL REPOSITORY — LICENSE SCOPES
+
+Copyright (c) 2026 DOMOS contributors.
+
+1. SELECTED PUBLIC CODE — MIT
+
+The selected public source files under src/, examples under examples/, tests under
+tests/, and their package/build configuration (package.json, tsconfig.json,
+.gitignore, and any package lockfile) are licensed under the MIT License.
+The complete license text is in licenses/MIT.txt.
+
+2. PUBLIC DOCUMENTATION — CC BY 4.0
+
+Public technical documentation and the whitepaper are licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0). This covers the text in
+README.md, WHITEPAPER.md, ARCHITECTURE.md, WORKFORCE.md, ROADMAP.md, SECURITY.md,
+CHANGELOG.md, CONTRIBUTING.md, VERIFICATION.md and documentation/provenance
+metadata under docs/. It excludes embedded artwork, logos, branding, third-party
+material and the license texts/notices themselves.
+The complete legal text is in licenses/CC-BY-4.0.txt.
+Attribution: DOMOS contributors, https://github.com/Domos-World/domos-protocol.
+Retain appropriate attribution and license references and indicate changes.
+
+3. LOGOS, TRADEMARKS, BRANDING AND ORIGINAL ARTWORK — ALL RIGHTS RESERVED
+
+All DOMOS logos, trademarks, branding and original artwork, including every file
+under assets/, are reserved. No MIT or CC BY 4.0 grant applies to those materials.
+No trademark rights or right to imply endorsement is granted.
+
+4. PRIVATE APPLICATION — EXCLUDED
+
+The private production application, unpublished source and other proprietary
+implementation are excluded from every public licensing grant. Architecture
+descriptions and private checkpoint references do not license unpublished code.
+Only the explicitly selected public package files are covered by the grants above.
+
+5. THIRD-PARTY MATERIAL
+
+Third-party software and notices retain their applicable upstream terms; see
+THIRD-PARTY-NOTICES.md. The license texts retain their original legal wording.

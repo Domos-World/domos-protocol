@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+dist/
+.env
+.env.*
+*.log
+*.pem
+*.key
+
+# Never publish environment exports or internal preparation material.
+/envprod
+/docs/HEY-READINESS.md
+/docs/LICENSING.md
+/docs/CLAIMS.md

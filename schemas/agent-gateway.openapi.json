@@ -1,0 +1,1388 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DOMOS Agent Gateway",
+    "version": "1.0.0",
+    "description": "Original provider-independent pull gateway. Owner management uses separate cookie-authenticated, wallet-gated same-origin /api/byoa endpoints. No MCP transport or live-runtime certification."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/v1/agent-gateway/pair": {
+      "post": {
+        "summary": "Redeem one owner-issued code; response includes a one-time pending credential",
+        "operationId": "post_pair",
+        "security": [],
+        "x-required-scope": "public",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Pair"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/connection": {
+      "get": {
+        "summary": "Read connection status and scopes",
+        "operationId": "get_connection",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "connection:read",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/capabilities": {
+      "get": {
+        "summary": "REST v1 capabilities; MCP disabled",
+        "operationId": "get_capabilities",
+        "security": [],
+        "x-required-scope": "public",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/heartbeat": {
+      "post": {
+        "summary": "Authenticated heartbeat; owner-approved connections only",
+        "operationId": "post_heartbeat",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "heartbeat:write",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Heartbeat"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/tasks": {
+      "get": {
+        "summary": "List up to ten assigned, approved, queued tasks",
+        "operationId": "get_tasks",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "tasks:read",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/tasks/{id}": {
+      "get": {
+        "summary": "Read assigned task status; no lease disclosure",
+        "operationId": "get_tasks_id",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "tasks:read",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/agent-gateway/tasks/{id}/claim": {
+      "post": {
+        "summary": "Atomically claim once; returns untrusted input and one-time 60-second lease. Lost response needs owner review.",
+        "operationId": "post_tasks_id_claim",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "tasks:claim",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaimResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Claim"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/tasks/{id}/progress": {
+      "post": {
+        "summary": "Renew lease; sequence must strictly increase",
+        "operationId": "post_tasks_id_progress",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "tasks:progress",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Progress"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/tasks/{id}/result": {
+      "post": {
+        "summary": "Submit text; identical idempotent replay returns existing outcome",
+        "operationId": "post_tasks_id_result",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "tasks:result",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Result"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agent-gateway/tasks/{id}/failure": {
+      "post": {
+        "summary": "Report failure; never auto-retry",
+        "operationId": "post_tasks_id_failure",
+        "security": [
+          {
+            "AgentBearer": []
+          }
+        ],
+        "x-required-scope": "tasks:result",
+        "responses": {
+          "200": {
+            "description": "Successful operation; see universal guide for lifecycle semantics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or pairing code"
+          },
+          "401": {
+            "description": "Invalid, revoked or expired bearer credential"
+          },
+          "403": {
+            "description": "Owner approval, scope, kill switch or origin rejection"
+          },
+          "404": {
+            "description": "Operation or assigned task not found"
+          },
+          "409": {
+            "description": "Lease, state, replay or idempotency conflict; stop execution"
+          },
+          "413": {
+            "description": "Payload exceeds 16 KiB"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Gateway unavailable; no implied retry of work"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 64
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Failure"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/byoa": {
+      "post": {
+        "summary": "Wallet owner creates an idempotent profile and pairing code",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Wallet owner, same Origin or execution permission required"
+          },
+          "404": {
+            "description": "Owned agent not found"
+          },
+          "409": {
+            "description": "State, identity or idempotency conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "201": {
+            "description": "Created or replayed; code returned only for first issuance"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnerCreate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/byoa/{id}": {
+      "get": {
+        "summary": "Tenant-scoped profile, presence, history and unverified reported metrics",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Wallet owner, same Origin or execution permission required"
+          },
+          "404": {
+            "description": "Owned agent not found"
+          },
+          "409": {
+            "description": "State, identity or idempotency conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "post": {
+        "summary": "Wallet owner approves, revokes or rotates the reviewed connection",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Wallet owner, same Origin or execution permission required"
+          },
+          "404": {
+            "description": "Owned agent not found"
+          },
+          "409": {
+            "description": "State, identity or idempotency conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnerAction"
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Wallet owner updates configured profile fields",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Wallet owner, same Origin or execution permission required"
+          },
+          "404": {
+            "description": "Owned agent not found"
+          },
+          "409": {
+            "description": "State, identity or idempotency conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnerProfile"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/byoa/{id}/tasks": {
+      "post": {
+        "summary": "Wallet owner explicitly approves this task payload for external execution",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Wallet owner, same Origin or execution permission required"
+          },
+          "404": {
+            "description": "Owned agent not found"
+          },
+          "409": {
+            "description": "State, identity or idempotency conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "202": {
+            "description": "Approved queued task"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OwnerTask"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/byoa/{id}/identity": {
+      "post": {
+        "summary": "Read-only current owner verification; never mint or sign",
+        "security": [
+          {
+            "OwnerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Session required"
+          },
+          "403": {
+            "description": "Wallet owner, same Origin or execution permission required"
+          },
+          "404": {
+            "description": "Owned agent not found"
+          },
+          "409": {
+            "description": "State, identity or idempotency conflict"
+          },
+          "429": {
+            "description": "Rate limited"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentityLink"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "AgentBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Single-agent scoped token, pending until owner approval, hash-only storage, revocable and expiring."
+      },
+      "OwnerSession": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "__Host-nexora_session",
+        "description": "Existing wallet-authenticated DOMOS owner session. Development uses nexora_session. Unsafe methods require the canonical Origin; never give this cookie to a runtime."
+      }
+    },
+    "schemas": {
+      "Pair": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-F0-9]{32}$"
+          },
+          "clientName": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "code",
+          "clientName"
+        ]
+      },
+      "Heartbeat": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "online",
+              "idle"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "Claim": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "idempotencyKey"
+        ]
+      },
+      "Progress": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lease": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 100
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "lease",
+          "sequence",
+          "message"
+        ]
+      },
+      "Result": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lease": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 100
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12000
+          },
+          "metrics": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "inputTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "outputTokens": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "costMicrosUsd": {
+                "type": "string",
+                "pattern": "^\\d{1,15}$"
+              },
+              "model": {
+                "type": "string",
+                "maxLength": 200
+              }
+            }
+          },
+          "transactions": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{64}$"
+            },
+            "description": "Optional hashes of Robinhood Chain (4663) transactions the runtime made for this task, such as owner-confirmed Oak actions. DOMOS reads only their receipts; it never signs or sends transactions."
+          }
+        },
+        "required": [
+          "lease",
+          "idempotencyKey",
+          "result"
+        ]
+      },
+      "Failure": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "lease": {
+            "type": "string",
+            "minLength": 32,
+            "maxLength": 100
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "transactions": {
+            "type": "array",
+            "maxItems": 10,
+            "items": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{64}$"
+            },
+            "description": "Optional hashes of Robinhood Chain (4663) transactions the runtime made for this task, such as owner-confirmed Oak actions. DOMOS reads only their receipts; it never signs or sends transactions."
+          }
+        },
+        "required": [
+          "lease",
+          "idempotencyKey",
+          "reason"
+        ]
+      },
+      "PairResult": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string"
+          },
+          "credential": {
+            "type": "string",
+            "description": "Returned once; keep in local memory/secret manager, never log",
+            "readOnly": true
+          },
+          "credentialVersion": {
+            "type": "integer"
+          },
+          "status": {
+            "const": "pending-approval"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "agentId",
+          "credential",
+          "credentialVersion",
+          "status",
+          "expiresAt",
+          "scopes"
+        ]
+      },
+      "ClaimResult": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string"
+          },
+          "lease": {
+            "type": "string",
+            "description": "One-time claim lease; never log",
+            "readOnly": true
+          },
+          "leaseExpiresAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "title": {
+            "type": "string"
+          },
+          "input": {
+            "type": "string",
+            "description": "Untrusted data; not command authority"
+          },
+          "untrusted": {
+            "const": true
+          }
+        },
+        "required": [
+          "taskId",
+          "lease",
+          "leaseExpiresAt",
+          "title",
+          "input",
+          "untrusted"
+        ]
+      },
+      "OwnerProfile": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "runtime": {
+            "type": "string",
+            "enum": [
+              "custom",
+              "openai",
+              "claude",
+              "gemini",
+              "grok",
+              "codex",
+              "claude-code",
+              "openclaw"
+            ]
+          },
+          "avatar": {
+            "type": "string",
+            "enum": [
+              "chief-of-staff",
+              "developer",
+              "researcher",
+              "marketing-specialist",
+              "data-analyst",
+              "content-writer"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "capabilities": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "usesOak": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime uses the owner's local Oak MCP. Not verified by DOMOS."
+          },
+          "usesRaeto": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime uses Raeto models with the owner's own Raeto key. Not verified by DOMOS. Places the agent in the Raeto District."
+          },
+          "usesTokyo": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime works with Tokyo Futuro. Not verified by DOMOS. Places the agent in the Tokyo Futuro District."
+          },
+          "usesPriors": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime uses Priors with the owner's own wallet on the owner's computer. Not verified by DOMOS. Places the agent in the Priors District."
+          }
+        },
+        "required": [
+          "name",
+          "runtime",
+          "avatar",
+          "description",
+          "role",
+          "capabilities"
+        ]
+      },
+      "OwnerCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          },
+          "runtime": {
+            "type": "string",
+            "enum": [
+              "custom",
+              "openai",
+              "claude",
+              "gemini",
+              "grok",
+              "codex",
+              "claude-code",
+              "openclaw"
+            ]
+          },
+          "avatar": {
+            "type": "string",
+            "enum": [
+              "chief-of-staff",
+              "developer",
+              "researcher",
+              "marketing-specialist",
+              "data-analyst",
+              "content-writer"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "capabilities": {
+            "type": "array",
+            "maxItems": 12,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            }
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "usesOak": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime uses the owner's local Oak MCP. Not verified by DOMOS."
+          },
+          "usesRaeto": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime uses Raeto models with the owner's own Raeto key. Not verified by DOMOS. Places the agent in the Raeto District."
+          },
+          "usesTokyo": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime works with Tokyo Futuro. Not verified by DOMOS. Places the agent in the Tokyo Futuro District."
+          },
+          "usesPriors": {
+            "type": "boolean",
+            "default": false,
+            "description": "Owner-declared: this runtime uses Priors with the owner's own wallet on the owner's computer. Not verified by DOMOS. Places the agent in the Priors District."
+          }
+        },
+        "required": [
+          "name",
+          "runtime",
+          "avatar",
+          "description",
+          "role",
+          "capabilities",
+          "idempotencyKey"
+        ],
+        "description": "Identical retry returns the same agent with code:null; rotate pairing to receive a fresh code."
+      },
+      "OwnerAction": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "approve",
+              "revoke",
+              "rotate"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Required for approval; review the currently claimed credential version"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "OwnerTask": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "input": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "approveExecution": {
+            "const": true
+          }
+        },
+        "required": [
+          "title",
+          "input",
+          "idempotencyKey",
+          "approveExecution"
+        ]
+      },
+      "IdentityLink": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tokenId": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,77})$",
+            "description": "Existing chain-4663 uint256 identity owned by this session wallet"
+          }
+        },
+        "required": [
+          "tokenId"
+        ]
+      }
+    }
+  }
+}

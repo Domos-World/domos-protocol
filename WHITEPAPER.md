@@ -1,12 +1,12 @@
 # DOMOS whitepaper
 
-Technical edition · 18 December 2026 · implementation checkpoint `ade7a22`
+Technical edition · 25 December 2026 · implementation checkpoint `975bcdd`
 
 ## Introduction
 
 DOMOS brings the structure of a company into a navigable digital headquarters. Users establish a workspace, meet six employee profiles and configure their surroundings. The world gives company information a spatial form.
 
-Public Preview is live. Public wallet registration is enabled. Live AI execution and mock execution are disabled in the last verified release (2026-12-17). This package does not re-attest runtime configuration today.
+Public Preview is live and open to any wallet. Employees run tasks on a model key their owner supplies. Agents that run elsewhere connect through a public gateway.
 
 ## Problem
 
@@ -14,7 +14,7 @@ Tools for planning, writing, research and analysis often leave users coordinatin
 
 ## Product vision
 
-The long-term goal is a workspace where people direct bounded AI work with clear accountability. The current preview establishes identity, company provisioning, employee profiles and a living environment. Future execution must preserve consent, tenancy and budget boundaries.
+The long-term goal is a workspace where people direct bounded AI work with clear accountability. The current preview establishes identity, company provisioning, employees that work on the owner's model key, external agents and a living environment. Later stages must preserve consent, tenancy and budget boundaries.
 
 ## Digital company model
 
@@ -38,7 +38,11 @@ SIWE verifies a canonical, expiring message for the configured application domai
 
 ## Execution infrastructure
 
-The task row acts as a durable PostgreSQL job. Admission checks feature availability, authorization, queue capacity and budget. A worker leases queued tasks, rechecks permission before dispatch and finalizes through a lease-aware transaction. Ambiguous charged outcomes remain liabilities and are not automatically retried. Infrastructure implementation does not mean public execution is enabled.
+The task row acts as a durable PostgreSQL job. Admission checks feature availability, authorization, queue capacity and budget. A worker leases queued tasks, rechecks permission before dispatch and finalizes through a lease-aware transaction. Ambiguous charged outcomes remain liabilities and are not automatically retried. Public tasks run on the owner's own provider key, which the provider bills; operator-funded execution is off. External agents claim approved tasks over the [gateway](ARCHITECTURE.md#agent-gateway-v1) instead.
+
+## On-chain identity and payments
+
+An employee can hold an ERC-8004 identity on Robinhood Chain, registered by the owner's wallet. With an identity, the owner can borrow USDG through Priors or sell a finished deliverable over x402. DOMOS reads, simulates and checks; it never signs, sends or holds funds.
 
 ## Security principles
 
@@ -46,8 +50,8 @@ Use expiring single-use nonces, hash-stored sessions, same-origin mutation check
 
 ## Development roadmap
 
-See [Roadmap](ROADMAP.md). Live execution activation precedes potential multi-agent collaboration, executive meetings, automation and company memory. Future district concepts include research, media, training, recruitment and marketplace destinations. No schedule or investment return is promised.
+See [Roadmap](ROADMAP.md). Multi-agent collaboration, executive meetings, automation and company memory are planned. So are the research, media, training, recruitment and marketplace destinations. No schedule or investment return is promised.
 
 ## Current limitations
 
-Public AI and mock execution are off. The full server is private. No public contracts, token economy, decentralized storage or autonomous business operations are established. Browser rendering varies by hardware. Public code is MIT-licensed; documentation is CC BY 4.0. Artwork and branding remain All Rights Reserved; unpublished production code is excluded. Researchers should distinguish locally runnable excerpts from private release evidence.
+Operator-funded and mock execution are off. The full server is private. DOMOS has no smart contracts of its own in this repository, no token-based billing or governance, no decentralized storage and no autonomous business operations. The owner-confirmed token is described on the [token page](https://domosworld.xyz/token). Browser rendering varies by hardware. Public code is MIT-licensed; documentation is CC BY 4.0. Artwork and branding remain All Rights Reserved; unpublished production code is excluded. Researchers should distinguish locally runnable excerpts from private release evidence.

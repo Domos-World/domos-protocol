@@ -5,8 +5,9 @@ Copyright (c) 2026 DOMOS contributors.
 1. SELECTED PUBLIC CODE — MIT
 
 The selected public source files under src/, examples under examples/, tests under
-tests/, and their package/build configuration (package.json, tsconfig.json,
-.gitignore, and any package lockfile) are licensed under the MIT License.
+tests/, API schemas under schemas/, the agent kit under agent-kit/, and their
+package/build/CI configuration (package.json, tsconfig.json, .gitignore,
+.github/workflows/, and any package lockfile) are licensed under the MIT License.
 The complete license text is in licenses/MIT.txt.
 
 2. PUBLIC DOCUMENTATION — CC BY 4.0

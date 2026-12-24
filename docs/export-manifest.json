@@ -10,10 +10,10 @@
   {
     "original": "src/lib/task-errors.ts",
     "export": "src/task-errors.ts",
-    "checkpoint": "ade7a22d7699ece6060b2816c031d7151716b329",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
     "mode": "verbatim",
     "changes": "None",
-    "sha256": "9b7efd247d58f9f79f63338a32231ef3923619008c79a40c97df7f2fab02bb17"
+    "sha256": "50a1d49c4eb8c72833f8168abac0107e20d472e37eb028a8fc8790a718c1c06e"
   },
   {
     "original": "src/lib/contracts.ts",
@@ -22,5 +22,93 @@
     "mode": "excerpt",
     "changes": "Zod enum/schema replaced by equivalent literal-union type; unrelated contracts omitted.",
     "sha256": "1735a3b9e94f65907e96bb141940813e667bb407be794238cede549b23563fb4"
+  },
+  {
+    "original": "src/features/byoa/contracts.ts",
+    "export": "src/agent-gateway.ts",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "excerpt",
+    "changes": "Owner profile, prompt and interface contracts omitted; metrics schema named; response schemas added from the OpenAPI file.",
+    "sha256": "11298ffa3eac34e7a8dff338130a1187151c65307342a08ce32e91f287e1527d"
+  },
+  {
+    "original": "src/config/erc8004.ts, src/server/chain/robinhood.ts, src/server/services/erc8004-service.ts, src/lib/tokyo-metadata.ts",
+    "export": "src/erc8004.ts",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "adapted",
+    "changes": "RPC client is a parameter; registration file is a pure function without database access.",
+    "sha256": "2799ade23258bad330d6a3019b3ac02b3694cdc6a20f0c4f737f739479fac7e5"
+  },
+  {
+    "original": "src/server/chain/robinhood.ts",
+    "export": "src/receipts.ts",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "adapted",
+    "changes": "RPC client is a parameter.",
+    "sha256": "fd3c112a8719f3f4817e94cdbdc576df934c6b0a1eb372ddea48f72b71a23385"
+  },
+  {
+    "original": "src/lib/contracts.ts, src/config/priors.ts, src/server/chain/priors.ts",
+    "export": "src/x402.ts",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "excerpt",
+    "changes": "Payment schema and settlement check only; no credit, facilitator or storage code.",
+    "sha256": "5a8b12e9cc7017704f155be8281d33f874a8e0c75b4f0c92732c23ac19eaaef6"
+  },
+  {
+    "original": "src/server/providers/byok-provider.ts",
+    "export": "src/compute.ts",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "adapted",
+    "changes": "Header and usage parsing only; no request, key or endpoint code.",
+    "sha256": "b404a71fdcd9c33b92b65689b11fbc9dccfc564ad76b62e56ed9f34f0319a5e1"
+  },
+  {
+    "original": "public/byoa/openapi.json",
+    "export": "schemas/agent-gateway.openapi.json",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "verbatim",
+    "changes": "None; already served publicly.",
+    "sha256": "a0b0f0dd13ca9815628564cafdad35ca4377f3a37b1261ad76cd54f8a5f31f73"
+  },
+  {
+    "original": "public/downloads/domos-byoa/SKILL.md",
+    "export": "agent-kit/SKILL.md",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "verbatim",
+    "changes": "None; already served publicly.",
+    "sha256": "07778d9b542a29a8fbfed3e96dbfcab6579a89193b4f571809f0385575e7ddf6"
+  },
+  {
+    "original": "public/downloads/domos-byoa/references/guide.md",
+    "export": "agent-kit/references/guide.md",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "verbatim",
+    "changes": "None; already served publicly.",
+    "sha256": "5522a19dc78f47ee722df0c8ea656c97faeae409be8e69a8286fa6aaccd6ddad"
+  },
+  {
+    "original": "public/downloads/domos-byoa/scripts/runner.mjs",
+    "export": "agent-kit/scripts/runner.mjs",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "verbatim",
+    "changes": "None; already served publicly.",
+    "sha256": "962f8995280b48a7fe6809aebef0b6acf8692d5e0fbde2e02016fb58363c0a3f"
+  },
+  {
+    "original": null,
+    "export": "src/gateway-client.ts",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "new",
+    "changes": "Written for this repository.",
+    "sha256": "cc7335ebee9aefba2449ff03f690c15c388eec86c26f44e9f5c8d259b7ac61d1"
+  },
+  {
+    "original": null,
+    "export": "src/integrations.ts",
+    "checkpoint": "975bcddd59cfce20be4a5e72e962af5aee15965b",
+    "mode": "new",
+    "changes": "Written for this repository.",
+    "sha256": "aa80aee9904ca248be22d946e6748a563b89f68846f4505d611638d489cde0a4"
   }
 ]

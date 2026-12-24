@@ -1,34 +1,32 @@
-# Verified implementation architecture
+# Architecture
 
-Checkpoint: `ade7a22` (documentation), production application `267afc3`. Older private design notes contain superseded references to an in-memory limiter and synchronous execution; current source and the final release record take precedence.
+State of production on 2026-12-25, at private checkpoint `975bcdd`.
 
 ```mermaid
-flowchart TD
- W[EOA wallet / RainbowKit / WalletConnect] --> A[Next.js wallet verification]
- A --> S[Hash-stored session]
- S --> C[Company-scoped services]
- C --> DB[(PostgreSQL via Prisma)]
- UI[React / React Three Fiber world] --> C
- DB --> Q[Durable Task rows]
- Q --> WK[Dedicated leased worker]
- WK --> G[Authorization and budget recheck]
- G --> P[Provider boundary: publicly disabled]
- WK --> DB
+flowchart LR
+ W[Owner wallet] -->|signs in, signs transactions| A[DOMOS web app]
+ A --> DB[(PostgreSQL)]
+ DB --> WK[Task worker] -->|owner's own key| M[Model provider]
+ R[Owner's own agent] <-->|gateway v1, HTTPS| A
+ A -->|reads only| C[Robinhood Chain 4663]
+ W -->|sends| C
+ DB -->|task state| V[3D World]
 ```
 
-## Authentication and provisioning
+## Identity and tenancy
 
-`wallet-auth-service.ts` issues a 128-bit nonce with five-minute expiry. It validates canonical SIWE form, application domain and URI, chain 4663, version and time window, then verifies an EOA signature. An atomic nonce deletion prevents replay. Registration mode gates new accounts. `auth-service.ts` provisions the user, company and six agents in a transaction; repeat sign-ins reuse the account. Session rotation and revocation support wallet switching.
+The owner signs in with a wallet: a canonical EIP-4361 message for this domain and chain 4663, with a nonce that expires after five minutes and works once. No transaction or fee is involved. The first sign-in creates a company with six employees. Every request takes the company from the session, never from the client, and composite `(id, companyId)` foreign keys keep records of different companies apart.
 
-## Tenant boundary
+## Two ways to run a task
 
-API and page authentication resolve the company from the session. Company ownership never comes from a client-supplied scope. Company-scoped service filters and composite `(id, companyId)` foreign keys protect child relationships. The database remains off-chain.
+| | DOMOS employee | Bring Your Own Agent |
+|---|---|---|
+| Runs in | The DOMOS task worker | The owner's own runtime |
+| Model access | The owner's provider key, encrypted at rest, decrypted only by the worker | Never given to DOMOS |
+| Approval | Assigning the task | The owner approves the connection and then each task |
+| Reported usage | Read from the provider's response | Stated by the runtime, shown as unverified |
 
-## World and layout persistence
-
-A session-scoped snapshot includes allowlisted employee and task state without task input or artifacts. Client reconciliation avoids terminal-state regression. Decorative traffic and office life do not write business records. World Builder validates a strict versioned layout format; bounds, overlaps, elevator clearance and reachability are checked server-side. Layout writes compare revision numbers and reject stale writes with a conflict.
-
-## Task lifecycle
+Both follow the same [task lifecycle](src/task-state.ts):
 
 ```mermaid
 stateDiagram-v2
@@ -40,17 +38,40 @@ stateDiagram-v2
  RUNNING --> COMPLETED
  RUNNING --> FAILED
  RUNNING --> CANCELLED
- RUNNING --> QUEUED: safe recovery only
+ RUNNING --> QUEUED: only when no charge can have happened
 ```
 
-Admission is transactional and idempotent. A worker claims eligible rows with `FOR UPDATE SKIP LOCKED`, creates a run and assigns a lease token. Heartbeats renew the lease. Finalization checks the active lease before saving artifacts and settlement. Cancellation aborts an in-flight provider request where possible. Retrying a failed task creates a new task through admission checks.
+## Agent gateway v1
 
-## Execution and spending controls
+```mermaid
+sequenceDiagram
+ participant O as Owner
+ participant D as DOMOS
+ participant A as Agent runtime
+ O->>D: Create agent, get pairing code
+ A->>D: POST /pair (code works once, 10 minutes)
+ D-->>A: Credential, pending
+ O->>D: Approve connection
+ O->>D: Approve one task
+ A->>D: GET /tasks, POST /claim
+ D-->>A: Task text and 60 s lease
+ loop while working
+  A->>D: POST /progress (renews the lease)
+ end
+ A->>D: POST /result (text, metrics, tx hashes)
+ D->>D: Read each receipt from chain 4663
+```
 
-The kill switch, provider configuration, account grants, suspension and approved model/pricing are checked before dispatch. No silent fallback to mock occurs for invalid real configuration. The worker records dispatch before the external request. Expired leases on a dispatched real request fail with unknown outcome rather than sending it again.
+Credentials are stored as hashes, last 30 days and can be rotated or revoked at any time. A task is never retried automatically after a lost lease, because the runtime may still be working. Sending the same result again with the same key returns the stored outcome.
 
-Budget admission serializes on a control row. Integer micro-USD reservations bound configured input/output costs with margin. Persisted liabilities enforce cumulative, daily, per-user and per-task caps. Settlement is idempotent: released means provably uncharged; settled records known actual cost; unresolved retains liability. Overspend suspends future real execution. Late charge evidence is still accounted for after a lease loss.
+## Chain access
 
-## Public availability
+The server only reads: receipts, registry events, credit lines and simulations. Registrations, loans and repayments are sent from the owner's wallet. An x402 buyer signs a USDG transfer to the seller; Priors' facilitator submits it, and DOMOS releases the content after reading the transfer in the logs.
 
-The infrastructure above is implemented privately. Public registration, world and management interfaces are enabled in the recorded release; real and mock execution are disabled. No internal deployment topology or operational identifiers are part of this export. See [export manifest](docs/export-manifest.json).
+## World
+
+The 3D World shows task state from the server and never decides it. Traffic, pedestrians, visitors and office conversations are scenery: they are never employees, tasks or activity. The reusable spatial parts are in [domos-world-engine](https://github.com/Domos-World/domos-world-engine).
+
+## Not in this repository
+
+The production server, database schema, interface and deployment are private. The [export manifest](docs/export-manifest.json) lists what was exported and how it was changed.

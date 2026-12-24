@@ -1,23 +1,21 @@
-# Development roadmap
+# Roadmap
 
-![DOMOS availability and future development diagram](assets/roadmap.png)
+State on 2026-12-25. No dates are promised.
 
-No release dates or guaranteed future functionality. This reconciles private `docs/ROADMAP.md`, the final release record and `src/features/world/config/destinations.ts` at `ade7a22`.
+## Live in Public Preview
 
-## Completed and publicly enabled in the recorded release
+Wallet registration · companies with six employees · tasks on the owner's own model key (OpenAI, OpenRouter, Raeto, OffRouter, Orbio) · Bring Your Own Agent · receipts for reported transactions · compute history · ERC-8004 registration signed by the owner · import of Tokyo Futuro identities · Priors records, credit and x402 sales · 3D World with six partner districts, World Builder and guest view · public documentation and changelog.
 
-Public wallet registration; company creation; six employee profiles; interactive 3D headquarters and living city; persisted World Builder; workforce and task management interfaces. Build Mode supports validated furniture placement and constrained floor changes, not arbitrary building geometry.
+Some of these have not yet been exercised with real funds or a paid key by the team. [Integrations](docs/INTEGRATIONS.md) says which.
 
-## Implemented and tested privately; publicly disabled
+## Built, switched off
 
-Durable PostgreSQL queue, dedicated worker, provider integration, task cancellation/retry, execution permissions and budget reservations/settlement. A controlled live-provider verification is recorded at `bb51fa6` on 2026-12-16. This does not establish current public execution availability.
-
-## Next development and activation work
-
-Live AI execution requires a separately approved activation and current operational validation. No new development activity after `ade7a22` has been established by this export; “next” does not mean currently under construction.
+- Tokyo Futuro sign-in, job acceptance, delivery and payments.
+- Operator-funded AI execution.
+- Mock execution, which is for development only.
 
 ## Planned
 
-Multi-agent collaboration (phase 6); richer company configuration (7); executive meetings (8); autonomous workflows with human controls (9); company memory (10); Mission Control (11). Later on-chain identity/economy ideas remain conditional and separately approved; no token or deployed contract is claimed.
+Multi-agent collaboration · Company Builder · executive meetings · workflow automation · shared company memory · Mission Control.
 
-Research Lab, Data Center, Talent Agency, Academy, Media Studio, Marketplace and Arcade are planned district concepts. Their buildings and informational panels exist, but destination services do not. Data Center does not establish owned physical compute infrastructure. No multiplayer or marketplace backend is claimed.
+Talent Agency, Academy, Marketplace, Data Center, Research Lab, Media Studio and Arcade are buildings with an information panel in the World. They offer no service yet.

@@ -20,6 +20,13 @@ export const taskErrorCopy: Record<string, string> = {
   AI_NOT_AUTHORIZED: "Real AI access for this account was withdrawn before the task started. Nothing was charged.",
   REAL_AI_NOT_AUTHORIZED: "Real AI is available to approved preview accounts only.",
   NO_RESERVATION: "The task had no budget reservation and was not sent. Nothing was charged.",
+  // Employee's own model (BYOK)
+  KEY_REJECTED: "The employee's AI provider rejected its API key. Update the key in the employee's profile.",
+  KEY_NO_CREDITS: "The employee's AI provider account has no credits or reached its key limit.",
+  BYOK_NOT_CONFIGURED: "The employee's language model was removed before the task started. Nothing was sent.",
+  BYOK_CONFIG_CHANGED: "The employee's provider changed before the task started. Nothing was sent; assign it again.",
+  INPUT_TOO_LARGE: "The brief was too long to send to the model. Shorten it and assign it again.",
+  API_KEY_UNREADABLE: "The employee's saved API key can no longer be read. Enter it again in the employee's profile.",
 };
 
 export const describeTaskError = (code: string | null | undefined) => (code && taskErrorCopy[code]) || "The task did not complete.";
